@@ -1,0 +1,174 @@
+/*====================================================================================================*/
+/* general */
+:root {
+  --color-hl: #CFB53B;   
+  --color-bg: #0f0f0f;
+  --color-fg: #D1D0D0;  
+
+  --font-mono:  'Inter', monospace;
+  --font-sans:  'Inter', sans-serif;
+
+  --radius: 4px;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 2rem;
+}
+
+@media (max-width: 600px) {
+  main {
+    padding: var(--spacing-md);
+  }
+  .filters {
+    grid-template-columns: 1fr; /* una sola colonna su mobile */
+  }
+  header {
+    padding: var(--spacing-md);
+  }
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* pseudo-elementi */
+*, *::before, *::after { 
+  box-sizing: border-box; /* border e padding inclusi in altezza e larghezza dichiarate */
+  margin: 0.1;
+  padding: 0.1;
+}
+
+/* bottoni */
+button {
+  padding: 0.5rem 1rem;
+  background: transparent;
+  border: 2px solid var(--color-fg);
+  border-radius: var(--radius);
+  color: var(--color-fg);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  align-self: end;
+  width: fit-content;
+}
+
+section {
+  margin-bottom: 16px;
+}
+
+/*====================================================================================================*/
+/* body */ 
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-bg);
+  color: var(--color-fg);
+  line-height: 1.6; /* moltiplicatore font-size */ 
+  min-height: 100vh; /* 100% dell'altezza visibile del browser */
+}
+
+/*====================================================================================================*/
+/* header */ 
+header {
+  padding: var(--spacing-lg) var(--spacing-lg) var(--spacing-md);
+  border-bottom: 1px solid var(--color-fg);
+}
+
+header h1 {
+  font-family: var(--font-mono);
+  font-size: clamp(2.2rem,4vw,2.2rem);
+  color: var(--color-hl);
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+
+/*====================================================================================================*/
+/* main */
+main {
+  max-width: 100%;
+  margin: 0 auto;
+  padding: var(--spacing-lg);
+}
+
+/*====================================================================================================*/
+/* central */
+#central {
+  align-items: stretch;
+  display: flex;
+  flex-direction: row;  
+  gap: 5px;
+}
+
+#left-central {
+  border: 4px solid var(--color-fg);
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column; /* stacked verticalmente */
+  flex-shrink: 0; /* non si restringe quando la mappa cresce */
+  gap: 8px;
+  padding: 12px;  
+  width: 200px;  
+}
+
+#left-central > button {
+  flex: 1;
+  justify-content: center;
+  width: 100%;
+}
+
+#right-central {
+  display: flex;
+  flex-direction: column; /* stacked verticalmente */
+  flex-shrink: 0; /* non si restringe quando la mappa cresce */
+  gap: 5px;
+  width: 200px;
+}
+
+#right-central > div {
+  flex: 1; 
+  justify-content: center;
+  width: 100%;
+}
+
+#areas {
+  border: 4px solid var(--color-fg);
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column; /* stacked verticalmente */
+  flex-shrink: 0; /* non si restringe quando la mappa cresce */
+  gap: 8px;
+  padding: 12px;  
+  width: 200px;  
+}
+
+#areas > button {
+  flex: 1;
+  justify-content: center;
+  width: 100%;
+}
+
+#scuole {
+  border: 4px solid var(--color-fg);
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column; /* stacked verticalmente */
+  flex-shrink: 0; /* non si restringe quando la mappa cresce */
+  gap: 8px;
+  padding: 12px;  
+  width: 200px;  
+}
+
+#scuole > button {
+  flex: 1;
+  justify-content: center;
+  width: 100%;
+}
+
+#map {
+  flex: 1;
+  height: 1000px;
+  width: 100%;
+}
+
+.leaflet-container path.leaflet-interactive:focus {
+  outline: none;
+}
