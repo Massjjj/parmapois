@@ -182,7 +182,7 @@ async function setupOtherTypes(type) {
 }
 
 async function setupAreas(area) {
-  let response = await fetch(`/${area}.geojson`);
+  let response = await fetch(`./${area}.geojson`);
   let data = await response.json(); 
   let button = document.getElementById(area);
   let layer = null; 
